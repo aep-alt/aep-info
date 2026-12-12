@@ -1,212 +1,192 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#211f20">
-<meta name="description" content="ÆEP HANAKAI — a little corner of the internet.">
-<title>ÆEP HANAKAI — personal archive</title>
-<link rel="preconnect" href="https://images.unsplash.com">
-<style>
-:root{
-  --bg:#211f20;--panel:#2b2729;--paper:#f5efed;--pink:#dfb9bf;
-  --pink2:#f0dadd;--muted:#b7a9ac;--line:rgba(245,239,237,.18);
-  --sans:Arial,Helvetica,sans-serif;--serif:Georgia,"Times New Roman",serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:25px}
-body{margin:0;background:var(--bg);color:var(--paper);font-family:var(--serif);overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.grain{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
-.layout{display:grid;grid-template-columns:205px minmax(0,1fr) 265px;max-width:1600px;min-height:100vh;margin:auto}
-.sidebar{position:sticky;top:0;height:100vh;padding:32px 22px;border-right:1px solid var(--line);display:flex;flex-direction:column}
-.brand,.eyebrow,.topline,.micro,.nav a,.tag,.meta,.photo-label{font-family:var(--sans);text-transform:uppercase;letter-spacing:.17em}
-.brand{font-size:10px;color:var(--pink)}
-.nav{display:grid;gap:7px;margin-top:72px}
-.nav a{font-size:10px;padding:13px 14px;border-radius:30px;color:#d9ccce;transition:.35s}
-.nav a:hover,.nav a.active{background:var(--pink);color:var(--bg);transform:translateX(3px)}
-.side-bottom{margin-top:auto;color:var(--muted);font-size:12px;line-height:1.8}
-main{min-width:0;padding:27px clamp(20px,4vw,58px) 65px}
-.topline{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:9px}
-.hero{min-height:410px;display:flex;flex-direction:column;justify-content:center;position:relative;padding:65px 0 40px}
-.hero:after{content:"✳";position:absolute;right:5%;top:12%;font-size:68px;color:var(--pink);opacity:.8;animation:rotate 34s linear infinite}
-@keyframes rotate{to{transform:rotate(360deg)}}
-.eyebrow{font-size:9px;color:var(--pink);margin-bottom:20px}
-h1{font-size:clamp(57px,9vw,125px);line-height:.82;letter-spacing:-.075em;font-weight:400;margin:0}
-h1 span{display:block;color:var(--pink);font-style:italic;padding-left:12%}
-.hero-note{margin:30px 0 0 13%;font-size:clamp(15px,2vw,21px);font-style:italic;color:#d8cacc}
-.rule{height:1px;background:var(--line);margin-top:40px}
-.section{padding:25px 0 8px;border-top:1px solid var(--line);margin-top:38px;scroll-margin-top:24px}
-.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 19px}
-.section-head h2{font-size:27px;font-weight:400;font-style:italic;margin:0}
-.section-head small{font:9px var(--sans);letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.photo{position:relative;min-height:300px;overflow:hidden;background:#4b3b40}
-.photo img,.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
-.photo:hover img,.tile:hover img{transform:scale(1.045)}
-.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,17,18,.48),transparent 55%);pointer-events:none}
-.photo-label{position:absolute;z-index:1;bottom:15px;left:16px;font-size:8px;color:#fff;letter-spacing:.18em}
-.about-card,.note-card{border:1px solid var(--line);padding:24px;background:rgba(255,255,255,.025)}
-.about-card p,.note-card p{font:13px/1.8 var(--sans);color:#d4c8ca}
-.profile-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-.fact{padding:12px;border-top:1px solid var(--line)}
-.fact small{display:block;color:var(--muted);font:8px var(--sans);letter-spacing:.15em;text-transform:uppercase;margin-bottom:7px}
-.fact strong{font-size:15px;font-weight:400;color:var(--pink2)}
-.telegram{display:inline-block;margin-top:14px;color:var(--pink);font:11px var(--sans);border-bottom:1px solid var(--pink);padding-bottom:4px}
-.music-list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 22px}
-.music-list div{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px}
-.music-list span{color:var(--pink)}
-.gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:12px}
-.tile{height:190px;overflow:hidden;position:relative;background:#403538}
-.tile.tall{height:250px}
-.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,16,17,.4),transparent 55%);pointer-events:none}
-.tile span{position:absolute;z-index:1;bottom:12px;left:13px;font:8px var(--sans);letter-spacing:.15em;text-transform:uppercase}
-.wishlist{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.wish{border:1px solid var(--line);padding:14px 15px;display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#e5d9db;transition:.3s}
-.wish:hover{background:rgba(223,185,191,.1);border-color:var(--pink)}
-.wish b{font-weight:400;color:var(--pink)}
-.wishlist-note{font:10px/1.7 var(--sans);color:var(--muted);margin-top:15px}
-.right{border-left:1px solid var(--line);border-right:0;gap:18px}
-.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:var(--bg);font-size:21px}
-.profile-mini{display:flex;align-items:center;gap:12px;margin:20px 0 28px}
-.profile-mini strong{font-size:14px;font-weight:400}
-.profile-mini small{display:block;font:8px var(--sans);letter-spacing:.12em;color:var(--muted);margin-top:5px}
-.widget{border:1px solid var(--line);padding:16px;margin-bottom:15px}
-.widget h3{font-size:17px;font-style:italic;font-weight:400;margin:0 0 13px}
-.widget p{font:10px/1.8 var(--sans);color:var(--muted)}
-.side-image{width:100%;height:155px;object-fit:cover;display:block;margin-bottom:12px}
-.quick a{display:block;padding:9px 0;border-top:1px solid var(--line);font-size:13px;color:#dfd2d4}
-.quick a:hover{color:var(--pink)}
-footer{padding-top:30px;margin-top:48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:8px var(--sans);letter-spacing:.15em;color:var(--muted)}
-.reveal{opacity:0;transform:translateY(17px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-.reveal.visible{opacity:1;transform:translateY(0)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-@media(max-width:1050px){.layout{grid-template-columns:170px minmax(0,1fr)}.right{display:none}}
-@media(max-width:650px){
- .layout{display:block}.sidebar{height:auto;position:relative;padding:17px 18px;border-right:0;border-bottom:1px solid var(--line)}
- .nav{display:flex;gap:4px;overflow-x:auto;margin-top:15px;padding-bottom:3px}.nav a{white-space:nowrap;padding:10px 12px;font-size:9px}
- .side-bottom{display:none}main{padding:22px 18px 45px}.hero{min-height:325px;padding:55px 0 30px}
- .hero:after{font-size:42px}.about-grid{grid-template-columns:1fr}.photo{min-height:250px}
- .gallery{grid-template-columns:1fr 1fr}.tile,.tile.tall{height:165px}.gallery .tile:first-child{grid-column:span 2;height:205px}
- .wishlist{grid-template-columns:1fr}.section-head h2{font-size:24px}.music-list{grid-template-columns:1fr}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#252323">
+  <meta name="description" content="ÆEP HANAKAI — a little corner of the internet.">
+  <title>ÆEP HANAKAI — personal archive</title>
+  <style>
+    :root {
+      --ink:#252323; --ink-soft:#393536; --paper:#f5f1ef;
+      --pink:#dfb9bf; --pink-light:#efd5d8; --muted:#b9afb0;
+      --line:rgba(245,241,239,.28); --serif:Georgia,"Times New Roman",serif;
+      --sans:Arial,Helvetica,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:24px}
+    body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--serif);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .grain{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.075;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+    .layout{display:grid;grid-template-columns:205px minmax(0,1fr) 280px;min-height:100vh;max-width:1600px;margin:auto}
+    aside{padding:34px 25px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+    .brand{font-family:var(--sans);font-size:11px;letter-spacing:.28em;color:var(--pink);text-transform:uppercase}
+    .nav{display:grid;gap:7px;margin-top:80px}
+    .nav a{font-size:16px;padding:12px 14px;border-radius:30px;color:#d9cecf;transition:background .35s,color .35s,transform .35s}
+    .nav a:hover,.nav a.active{background:var(--pink);color:var(--ink);transform:translateX(3px)}
+    .side-bottom{margin-top:auto;color:var(--muted);font-size:13px;line-height:1.7}
+    main{min-width:0;padding:30px clamp(22px,4vw,62px) 70px}
+    .topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:11px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+    .hero{min-height:460px;display:flex;flex-direction:column;justify-content:center;position:relative;padding:70px 0 40px}
+    .hero:after{content:"✳";position:absolute;right:4%;top:12%;font-size:70px;color:var(--pink);opacity:.7;animation:turn 35s linear infinite}
+    @keyframes turn{to{transform:rotate(360deg)}}
+    .eyebrow{font:11px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--pink);margin-bottom:20px}
+    h1{font-size:clamp(58px,9vw,132px);line-height:.82;letter-spacing:-.075em;font-weight:400;margin:0;max-width:900px}
+    h1 span{display:block;font-style:italic;color:var(--pink);padding-left:12%}
+    .hero-note{margin:34px 0 0 13%;font-size:clamp(16px,2vw,22px);font-style:italic;color:#d8cacc}
+    .hero-rule{height:1px;background:var(--line);margin-top:42px}
+    .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:36px 0 18px}
+    .section-head h2{font-size:27px;font-weight:400;font-style:italic;margin:0}
+    .section-head small{font:10px var(--sans);letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+    .feature-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+    .photo{position:relative;overflow:hidden;background:linear-gradient(135deg,#776568,#2a2829 55%,#c9aeb2);min-height:280px;border:1px solid var(--line)}
+    .photo img,.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.72) contrast(1.03);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease}.photo:hover img,.tile:hover img{transform:scale(1.045);filter:saturate(.9) contrast(1.05)}.photo:before,.tile:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(239,213,216,.18),transparent 42%,rgba(0,0,0,.48))}.photo-caption{position:absolute;z-index:2;bottom:15px;left:17px;font:9px var(--sans);letter-spacing:.2em;color:#fff;text-transform:uppercase}
+    
+    .feature-copy{border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;justify-content:space-between;min-height:280px}
+    .feature-copy .quote{font-size:clamp(24px,3vw,36px);line-height:1.12;font-style:italic;color:var(--pink-light)}
+    .feature-copy p{font:12px/1.7 var(--sans);color:#c9bfc0}
+    .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .tile{min-height:170px;position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(145deg,#b99da1,#393536 60%,#171616)}
+    .tile:nth-child(2){background:linear-gradient(145deg,#e1c9ca,#8d777b 55%,#302b2c)}
+    .tile:nth-child(3){background:linear-gradient(145deg,#8c8585,#292727 65%,#c5aeb0)}
+    .tile span{position:absolute;z-index:2;bottom:13px;left:14px;font:10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+    .content-section{padding:20px 0 10px;border-top:1px solid var(--line);margin-top:42px}
+    .link-list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 24px}
+    .link-list a{padding:17px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:#e3d8d9;transition:color .25s}
+    .link-list a:hover{color:var(--pink)}
+    .link-list b{font-weight:400;color:var(--pink)}
+    .note-box{border:1px solid var(--line);padding:24px;background:rgba(255,255,255,.025)}
+    .note-box p{color:#d1c5c6;line-height:1.7}
+    .right{border-left:1px solid var(--line);border-right:0;gap:20px}
+    .profile{display:flex;align-items:center;gap:12px;margin:22px 0 30px}
+    .avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--pink),#6c555a);display:grid;place-items:center;color:var(--ink);font-size:20px}
+    .profile strong{font-size:15px;font-weight:400}
+    .profile small{display:block;font:10px var(--sans);color:var(--muted);margin-top:5px}
+    .widget{border:1px solid var(--line);padding:17px;margin-bottom:16px}
+    .widget h3{font-size:17px;font-style:italic;font-weight:400;margin:0 0 14px}
+    .track{background:var(--pink);color:var(--ink);padding:15px;border-radius:2px}
+    .track small{font:9px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+    .track strong{display:block;margin:7px 0 12px;font-size:17px;font-weight:400}
+    .track button{background:transparent;border:1px solid #554448;color:var(--ink);padding:6px 12px;cursor:pointer}
+    .track button:hover{background:#f5e8e9}
+    .quick a{display:block;padding:9px 0;border-top:1px solid var(--line);font-size:14px;color:#d9ccce}
+    .quick a:hover{color:var(--pink)}
+    .tiny{font:10px/1.7 var(--sans);color:var(--muted)}
+    footer{padding-top:35px;margin-top:55px;border-top:1px solid var(--line);font:10px var(--sans);letter-spacing:.15em;color:var(--muted);display:flex;justify-content:space-between}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+    @media(max-width:1050px){.layout{grid-template-columns:170px minmax(0,1fr)}.right{display:none}}
+    @media(max-width:650px){.layout{display:block}aside{height:auto;position:relative;padding:18px 20px;border-right:0;border-bottom:1px solid var(--line)}.nav{display:flex;gap:5px;overflow-x:auto;margin-top:17px;padding-bottom:3px}.nav a{white-space:nowrap;font-size:13px;padding:9px 12px}.side-bottom{display:none}main{padding:24px 20px 50px}.hero{min-height:340px;padding:60px 0 30px}.hero:after{font-size:42px;right:2%}.feature-grid{grid-template-columns:1fr}.feature-copy{min-height:210px}.tiles{grid-template-columns:1fr 1fr}.tile{min-height:135px}.link-list{grid-template-columns:1fr}footer{gap:15px;flex-wrap:wrap}}
+  </style>
 </head>
 <body>
 <div class="grain"></div>
 <div class="layout">
-<aside class="sidebar">
- <div class="brand">personal archive · 001</div>
- <nav class="nav" aria-label="Main navigation">
-  <a class="active" href="#home">home</a><a href="#about">about me</a><a href="#music">music</a><a href="#gallery">gallery</a><a href="#wishlist">wishlist</a><a href="#archive">archive</a>
- </nav>
- <div class="side-bottom">a small corner of the internet<br>made of memories & daydreams ♡</div>
-</aside>
+  <aside>
+    <div class="brand">personal archive · 001</div>
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="active" href="#home">home</a><a href="#about">about me</a><a href="#diary">diary</a><a href="#gallery">gallery</a><a href="#music">music</a><a href="#wishlist">wishlist</a><a href="#archive">archive</a>
+    </nav>
+    <div class="side-bottom">a small corner of the internet<br>made of memories & daydreams ♡</div>
+  </aside>
 
-<main id="home">
- <div class="topline"><span>ÆH / personal website</span><span>est. 2026</span></div>
- <header class="hero reveal">
-  <div class="eyebrow">welcome to my little world</div>
-  <h1>ÆEP <span>HANAKAI</span></h1>
-  <p class="hero-note">a girl in her own universe ♡</p>
-  <div class="rule"></div>
- </header>
+  <main id="home">
+    <div class="topline"><span>ÆH / personal website</span><span>est. 2026</span></div>
+    <header class="hero reveal">
+      <div class="eyebrow">welcome to my little world</div>
+      <h1>ÆEP <span>HANAKAI</span></h1>
+      <p class="hero-note">a girl in her own universe ♡</p>
+      <div class="hero-rule"></div>
+    </header>
 
- <section class="section reveal" id="about">
-  <div class="section-head"><h2>about me</h2><small>a little introduction / 01</small></div>
-  <div class="about-grid">
-   <div class="photo">
-    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1100&q=85" alt="Нежные цветы в мягком естественном свете" loading="lazy">
-    <span class="photo-label">flowers & film grain</span>
-   </div>
-   <div class="about-card">
-    <div class="eyebrow">a few things about me</div>
-    <p>Амбициозная, независимая и упрямая. Мне важно иметь собственный стиль, выделяться и чувствовать, что я двигаюсь к чему-то большему. Ценю прямоту, внимание к деталям и возможность быть собой. Иногда гордость мешает уступить, зато равнодушие изображать не люблю.</p>
-    <div class="profile-facts">
-     <div class="fact"><small>birthday</small><strong>12.01</strong></div>
-     <div class="fact"><small>timezone</small><strong>MSK +5</strong></div>
-     <div class="fact"><small>typology</small><strong>sx3</strong></div>
-     <div class="fact"><small>online name</small><strong>ÆEP</strong></div>
+    <section class="feature-grid reveal" id="about">
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1400&q=85" alt="Нежные розовые цветы в мягком свете" loading="eager">
+        <span class="photo-caption">soft flowers / 001</span>
+      </div>
+      <div class="feature-copy">
+        <div class="quote">“somewhere between reality and a daydream.”</div>
+        <div><p>ABOUT THIS PLACE / 01</p><p>Личный цифровой мир: фотографии, музыка, мысли, маленькие коллекции и всё, что хочется сохранить.</p></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="reveal">
+      <div class="section-head"><h2>visual fragments</h2><small>gallery / 001—003</small></div>
+      <div class="tiles">
+        <div class="tile"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85" alt="Огни ночного города" loading="lazy"><span>no. 001 / night</span></div>
+        <div class="tile"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=85" alt="Уютный интерьер с мягким светом" loading="lazy"><span>no. 002 / details</span></div>
+        <div class="tile"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=85" alt="Творческие детали и предметы" loading="lazy"><span>no. 003 / archive</span></div>
+      </div>
+    </section>
+
+    <section class="content-section reveal" id="diary">
+      <div class="section-head"><h2>recent thoughts</h2><small>diary / private corner</small></div>
+      <div class="note-box"><div class="eyebrow">a note to myself</div><p>Здесь появятся твои записи и заметки. Пока это демонстрационный текст, который можно заменить на собственный.</p></div>
+    </section>
+
+    <section class="content-section reveal" id="music">
+      <div class="section-head"><h2>currently listening</h2><small>music archive</small></div>
+      <div class="link-list"><a href="#music">Lana Del Rey <b>↗</b></a><a href="#music">Мэйби Бэйби <b>↗</b></a><a href="#music">Пошлая Молли <b>↗</b></a><a href="#music">Овсянкин <b>↗</b></a></div>
+    </section>
+
+    <section class="content-section reveal" id="wishlist">
+      <div class="section-head"><h2>little wishlist</h2><small>things to dream about</small></div>
+      <div class="link-list"><a href="#wishlist">silver jewellery <b>♡</b></a><a href="#wishlist">vinyl & a player <b>♡</b></a><a href="#wishlist">room details <b>♡</b></a><a href="#wishlist">new memories <b>♡</b></a></div>
+    </section>
+
+    <section class="content-section reveal" id="archive">
+      <div class="section-head"><h2>the archive</h2><small>collected moments</small></div>
+      <div class="note-box"><p>Здесь будут сохранённые фотографии, любимые цитаты, подборки и маленькие интернет-находки.</p></div>
+    </section>
+    <footer><span>ÆEP HANAKAI © 2026</span><span>made slowly, with care ♡</span></footer>
+  </main>
+
+  <aside class="right">
+    <div class="profile"><div class="avatar">Æ</div><div><strong>ÆEP HANAKAI</strong><small>personal archive · online</small></div></div>
+    <div class="widget" id="music">
+      <h3>now playing ♡</h3>
+      <div class="track"><small>music corner / demo</small><strong>choose your soundtrack</strong><button type="button" id="musicButton">♡ save the mood</button></div>
+      <p class="tiny">Это декоративный блок. Позже добавим ссылки на твои любимые треки.</p>
     </div>
-    <a class="telegram" href="https://t.me/aepxxx" target="_blank" rel="noopener noreferrer">telegram / @aepxxx ↗</a>
-   </div>
-  </div>
- </section>
-
- <section class="section reveal" id="music">
-  <div class="section-head"><h2>music taste</h2><small>on repeat ♡</small></div>
-  <div class="music-list">
-   <div>CMH <span>♡</span></div><div>Мэйби Бэйби <span>♡</span></div>
-   <div>Френдзона <span>♡</span></div><div>Lana Del Rey <span>♡</span></div>
-   <div>FORTUNA 812 <span>♡</span></div><div>Щенки <span>♡</span></div>
-  </div>
- </section>
-
- <section class="section reveal" id="gallery">
-  <div class="section-head"><h2>visual fragments</h2><small>little moodboard / 001—003</small></div>
-  <div class="gallery">
-   <div class="tile tall"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1000&q=85" alt="Уютный интерьер с мягким светом" loading="lazy"><span>quiet interiors</span></div>
-   <div class="tile"><img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=700&q=85" alt="Растение и естественный свет" loading="lazy"><span>little details</span></div>
-   <div class="tile"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=85" alt="Туманный пейзаж" loading="lazy"><span>somewhere else</span></div>
-  </div>
- </section>
-
- <section class="section reveal" id="wishlist">
-  <div class="section-head"><h2>my wishlist</h2><small>things to collect / 2027</small></div>
-  <div class="wishlist">
-   <div class="wish">Серебряные украшения <b>♡</b></div>
-   <div class="wish">Много блёсток <b>♡</b></div>
-   <div class="wish">Новый чехол для телефона <b>♡</b></div>
-   <div class="wish">Качественная сумка <b>♡</b></div>
-   <div class="wish">Обувь на каждый день <b>♡</b></div>
-   <div class="wish">Украшения на каждый день <b>♡</b></div>
-   <div class="wish">Декор для комнаты <b>♡</b></div>
-   <div class="wish">Фигурки и плюшевые игрушки <b>♡</b></div>
-   <div class="wish">Розовые и сиреневые лилии <b>♡</b></div>
-   <div class="wish">Бигуди и мягкий парфюм <b>♡</b></div>
-   <div class="wish">Любимая виниловая пластинка <b>♡</b></div>
-   <div class="wish">Милый проигрыватель <b>♡</b></div>
-   <div class="wish">Научиться петь <b>♡</b></div>
-  </div>
-  <p class="wishlist-note">a list of little dreams, future plans and things that make life prettier.</p>
- </section>
-
- <section class="section reveal" id="archive">
-  <div class="section-head"><h2>the archive</h2><small>collected moments</small></div>
-  <div class="note-card"><p>Здесь можно собирать любимые фотографии, цитаты, заметки и интернет-находки. Этот раздел пока оставлен свободным для будущих обновлений.</p></div>
- </section>
- <footer><span>ÆEP HANAKAI © 2026</span><span>made slowly, with care ♡</span></footer>
-</main>
-
-<aside class="sidebar right">
- <div class="profile-mini"><div class="avatar">Æ</div><div><strong>ÆEP HANAKAI</strong><small>PERSONAL ARCHIVE · ONLINE</small></div></div>
- <div class="widget">
-  <h3>little mood ♡</h3>
-  <img class="side-image" src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=700&q=85" alt="Нежные цветы" loading="lazy">
-  <p>soft pink details, dark backgrounds, old internet nostalgia.</p>
- </div>
- <div class="widget quick">
-  <h3>quick links</h3>
-  <a href="#about">✧ about me</a><a href="#music">✧ music taste</a><a href="#gallery">✧ gallery</a><a href="#wishlist">✧ wishlist</a>
- </div>
- <div class="widget"><h3>little reminder</h3><p>take your time. make your own universe.</p><div style="font-size:30px;color:var(--pink);text-align:right">✳ ♡</div></div>
-</aside>
+    <div class="widget quick">
+      <h3>quick links</h3>
+      <a href="#gallery">✧ gallery</a><a href="#diary">✧ recent notes</a><a href="#wishlist">✧ wishlist</a><a href="#archive">✧ archive</a>
+    </div>
+    <div class="widget">
+      <h3>little reminder</h3>
+      <p class="tiny">take your time. make your own universe.</p>
+      <div style="font-size:32px;color:var(--pink);text-align:right">✳ ♡</div>
+    </div>
+  </aside>
 </div>
 <script>
-const observer=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}
- });
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-const sections=[...document.querySelectorAll('main section[id],main[id]')];
-const links=[...document.querySelectorAll('.nav a')];
-const navObserver=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting)links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
- });
-},{rootMargin:'-35% 0px -55% 0px'});
-sections.forEach(section=>navObserver.observe(section));
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  const sections = [...document.querySelectorAll('main section[id], main[id]')];
+  const links = [...document.querySelectorAll('.nav a')];
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+      }
+    });
+  }, {rootMargin:'-35% 0px -55% 0px'});
+  sections.forEach(section => navObserver.observe(section));
+
+  document.getElementById('musicButton').addEventListener('click', event => {
+    const button = event.currentTarget;
+    button.textContent = button.textContent.includes('save') ? '♡ mood saved' : '♡ save the mood';
+  });
 </script>
 </body>
 </html>
