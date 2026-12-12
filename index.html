@@ -1,1 +1,621 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÆEP HANAKAI — personal archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 
+<style>
+:root {
+  --bg:#171516;
+  --panel:#211e20;
+  --pink:#d8b2bb;
+  --light:#efcfd5;
+  --text:#eee5e5;
+  --muted:#aa9da1;
+  --line:rgba(239,220,224,.25);
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --display:"Bodoni Moda",Georgia,serif;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--serif);
+}
+a {color:inherit;text-decoration:none}
+img {display:block;max-width:100%}
+
+.layout {
+  display:grid;
+  grid-template-columns:205px minmax(0,1fr) 280px;
+  max-width:1700px;
+  min-height:100vh;
+  margin:auto;
+}
+.left {
+  padding:30px 22px;
+  border-right:1px solid var(--line);
+  position:sticky;
+  top:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+}
+.brand {
+  font:10px Arial,sans-serif;
+  letter-spacing:.25em;
+  color:var(--pink);
+}
+.nav {
+  display:grid;
+  gap:7px;
+  margin-top:70px;
+}
+.nav a {
+  font-size:18px;
+  font-style:italic;
+  padding:10px 13px;
+  border-radius:30px;
+  color:#d9cdd0;
+  transition:.3s;
+}
+.nav a:before {
+  content:"✧";
+  color:var(--pink);
+  margin-right:13px;
+}
+.nav a:hover,.nav a.active {
+  background:var(--pink);
+  color:var(--bg);
+}
+.nav a:hover:before,.nav a.active:before {color:var(--bg)}
+
+.side-bottom {
+  margin-top:auto;
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+}
+.side-bow {
+  width:100%;
+  height:140px;
+  object-fit:cover;
+  border:1px solid var(--line);
+  filter:grayscale(.6);
+}
+.side-caption {
+  font-style:italic;
+  color:var(--pink);
+  margin:8px;
+}
+
+main {
+  min-width:0;
+  padding:26px clamp(20px,3.5vw,54px) 60px;
+}
+.topline {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font:9px Arial,sans-serif;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+.hero {
+  min-height:510px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:65px 0 35px;
+}
+.hero-image {
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 40%;
+  opacity:.52;
+  filter:grayscale(.7) sepia(.15);
+}
+.hero:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:
+    linear-gradient(90deg,rgba(23,21,22,.88),rgba(23,21,22,.3)),
+    linear-gradient(0deg,var(--bg),transparent 35%,rgba(23,21,22,.2));
+}
+.hero:after {
+  content:"✧";
+  position:absolute;
+  right:5%;
+  top:12%;
+  color:var(--pink);
+  font-size:55px;
+}
+.eyebrow {
+  color:var(--pink);
+  font:9px Arial,sans-serif;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+h1 {
+  font:italic clamp(62px,9vw,125px)/.8 var(--display);
+  font-weight:400;
+  letter-spacing:-.065em;
+  margin:0;
+  text-shadow:0 3px 25px #171516;
+}
+h1 span {
+  display:block;
+  padding-left:10%;
+  color:var(--light);
+}
+.hero-note {
+  margin:30px 0 0 12%;
+  font-size:22px;
+  font-style:italic;
+  color:#e4d2d6;
+}
+.hero-rule {
+  height:1px;
+  background:var(--line);
+  margin-top:38px;
+  width:88%;
+}
+
+.feature-grid {
+  display:grid;
+  grid-template-columns:1.4fr .8fr;
+  gap:16px;
+}
+.feature-photo {
+  min-height:245px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--line);
+}
+.feature-photo img {
+  width:100%;
+  height:100%;
+  min-height:245px;
+  object-fit:cover;
+  filter:grayscale(.65) sepia(.12) brightness(.8);
+}
+.feature-copy {
+  border:1px solid var(--line);
+  padding:23px;
+  display:flex;flex-direction:column;
+  justify-content:space-between;
+}
+.quote {
+  font:italic clamp(24px,3vw,36px)/1.1 var(--display);
+  color:var(--light);
+}
+.feature-copy p {
+  font:11px/1.8 Arial,sans-serif;
+  color:#c9bfc0;
+}
+
+.section {margin-top:42px}
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px;
+  margin-bottom:17px;
+}
+.section-head h2 {
+  font:italic 28px var(--display);
+  font-weight:400;
+  margin:0;
+}
+.section-head small {
+  font:9px Arial,sans-serif;
+  letter-spacing:.16em;
+  color:var(--muted);
+}
+.tiles {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+}
+.tile {
+  min-height:180px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--line);
+}
+.tile img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:grayscale(.7) sepia(.12) brightness(.75);
+  transition:transform .7s;
+}
+.tile:hover img {transform:scale(1.05)}
+.tile:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(12,10,11,.7),transparent 60%);
+}
+.tile span {
+  position:absolute;
+  z-index:1;
+  bottom:13px;
+  left:14px;
+  font:9px Arial,sans-serif;
+  letter-spacing:.14em;
+}
+
+.content-section {
+  padding:22px 0 8px;
+  border-top:1px solid var(--line);
+  margin-top:42px;
+}
+.note-box {
+  border:1px solid var(--line);
+  padding:22px;
+  background:rgba(255,255,255,.025);
+}
+.note-box p {
+  color:#d1c5c6;
+  line-height:1.7;
+}
+.link-list {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 24px;
+}
+.link-list a {
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  font-size:17px;
+  color:#e3d8d9;
+}
+.link-list a:hover {color:var(--pink)}
+.link-list b {color:var(--pink);font-weight:400}
+
+.wishlist-preview {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+.text-link {
+  border:1px solid var(--pink);
+  padding:10px 16px;
+  color:var(--light);
+  white-space:nowrap;
+  font-style:italic;
+}
+.text-link:hover {
+  background:var(--pink);
+  color:var(--bg);
+}
+
+.right {
+  padding:28px 21px;
+  border-left:1px solid var(--line);
+}
+.profile {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:10px 0 28px;
+}
+.avatar {
+  width:43px;
+  height:43px;
+  border:1px solid var(--pink);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--pink);
+  font:italic 22px var(--display);
+}
+.profile strong {font-size:17px;font-weight:400}
+.profile small {
+  display:block;
+  font:9px Arial,sans-serif;
+  color:var(--muted);
+  margin-top:4px;
+}
+.widget {
+  border:1px solid var(--line);
+  padding:16px;
+  margin-bottom:17px;
+}
+.widget h3 {
+  font:italic 21px var(--display);
+  font-weight:400;
+  margin:0 0 13px;
+}
+.track {
+  background:linear-gradient(135deg,#d9b7bf,#b9949e);
+  color:#211b1d;
+  padding:13px;
+  display:grid;
+  grid-template-columns:52px 1fr;
+  gap:12px;
+  align-items:center;
+}
+.track img {
+  width:52px;
+  height:52px;
+  object-fit:cover;
+}
+.track small {
+  font:8px Arial,sans-serif;
+  letter-spacing:.1em;
+}
+.track strong {
+  display:block;
+  font-size:16px;
+  margin-top:5px;
+  font-weight:500;
+}
+.track em {font-size:13px}
+.track-controls {
+  grid-column:1/-1;
+  text-align:center;
+  letter-spacing:.7em;
+}
+.quick a {
+  display:block;
+  padding:9px 0;
+  border-top:1px solid var(--line);
+  font-size:16px;
+  color:#d9ccce;
+}
+.quick a:hover {color:var(--pink)}
+.tiny {
+  font:10px/1.7 Arial,sans-serif;
+  color:var(--muted);
+}
+.butterfly {
+  width:75px;
+  height:75px;
+  object-fit:contain;
+  float:right;
+  opacity:.7;
+  filter:grayscale(.7);
+}
+footer {
+  padding-top:28px;
+  margin-top:48px;
+  border-top:1px solid var(--line);
+  font:9px Arial,sans-serif;
+  letter-spacing:.13em;
+  color:var(--muted);
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+footer a {color:var(--pink)}
+
+@media(max-width:1120px) {
+  .layout {grid-template-columns:175px minmax(0,1fr)}.right {display:none}
+}
+@media(max-width:680px) {
+  .layout {display:block}
+  .left {
+    height:auto;
+    position:relative;
+    padding:16px 18px;
+    border-right:0;
+    border-bottom:1px solid var(--line);
+  }
+  .nav {
+    display:flex;
+    gap:4px;
+    overflow-x:auto;
+    margin-top:14px;
+  }
+  .nav a {
+    white-space:nowrap;
+    font-size:14px;
+    padding:8px 10px;
+  }
+  .nav a:before {margin-right:6px}
+  .side-bottom {display:none}
+  main {padding:20px 17px 42px}
+  .hero {min-height:390px}
+  h1 {font-size:clamp(57px,15vw,90px)}
+  .feature-grid {grid-template-columns:1fr}
+  .feature-photo,.feature-photo img {min-height:220px}
+  .tiles {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile {min-height:150px}
+  .tile:last-child {grid-column:1/-1}
+  .link-list {grid-template-columns:1fr}
+  .wishlist-preview {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="left">
+  <div class="brand">personal archive · 001</div>
+  <nav class="nav">
+    <a class="active" href="#home">home</a>
+    <a href="#about">about me</a>
+    <a href="#diary">diary</a>
+    <a href="#gallery">gallery</a>
+    <a href="#music">music</a>
+    <a href="wishlist.html">wishlist</a>
+    <a href="#archive">archive</a>
+  </nav>
+
+  <div class="side-bottom">
+    <img class="side-bow" src="bow.jpg" alt="Атласный бант">
+    <div class="side-caption">dream bigger ♡</div>
+    <p>a small corner of the internet<br>made of memories & daydreams</p>
+  </div>
+</aside>
+
+<main id="home">
+  <div class="topline">
+    <span>ÆH / personal website</span>
+    <span>est. 2026</span>
+  </div>
+
+  <header class="hero">
+    <img class="hero-image" src="angel-lily.jpg" alt="">
+    <div class="eyebrow">welcome to my little world</div>
+    <h1>ÆEP <span>HANAKAI</span></h1>
+    <p class="hero-note">a girl in her own universe ♡</p>
+    <div class="hero-rule"></div>
+  </header>
+
+  <section class="feature-grid" id="about">
+    <div class="feature-photo">
+      <img src="roses.jpg" alt="Розы">
+    </div>
+    <div class="feature-copy">
+      <div class="quote">“somewhere between reality and a daydream.”</div>
+      <div>
+        <div class="eyebrow">about this place / 01</div>
+        <p>Личный цифровой мир: фотографии, музыка, мысли, маленькие коллекции и всё, что хочется сохранить.</p>
+        <p>12.01 · UTC+5 к Москве · sx3</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gallery">
+    <div class="section-head">
+      <h2>visual fragments</h2>
+      <small>gallery / 001—003</small>
+    </div>
+    <div class="tiles">
+      <div class="tile">
+        <img src="cathedral.jpg" alt="Готическая архитектура">
+        <span>no. 001 / architecture</span>
+      </div>
+      <div class="tile">
+        <img src="silk-bow.jpg" alt="Шёлковый бант">
+        <span>no. 002 / details</span>
+      </div>
+      <div class="tile">
+        <img src="lace-cross.jpg" alt="Кружево и украшение">
+        <span>no. 003 / archive</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="diary">
+    <div class="section-head">
+      <h2>recent thoughts</h2>
+      <small>diary / public notes</small>
+    </div>
+    <div class="note-box">
+      <div class="eyebrow">a note to myself</div>
+      <p>Здесь будут появляться заметки, мысли и маленькие события. Это открытая часть архива.</p>
+    </div>
+  </section>
+
+  <section class="content-section" id="music">
+    <div class="section-head">
+      <h2>currently listening</h2>
+      <small>music archive</small>
+    </div>
+    <div class="link-list">
+      <a href="https://www.youtube.com/results?search_query=Lana+Del+Rey" target="_blank" rel="noopener">Lana Del Rey <b>↗</b></a>
+      <a href="https://www.youtube.com/results?search_query=Мэйби+Бэйби" target="_blank" rel="noopener">Мэйби Бэйби <b>↗</b></a>
+      <a href="https://www.youtube.com/results?search_query=CMH" target="_blank" rel="noopener">CMH <b>↗</b></a><a href="https://www.youtube.com/results?search_query=Френдзона" target="_blank" rel="noopener">Френдзона <b>↗</b></a>
+      <a href="https://www.youtube.com/results?search_query=FORTUNA+812" target="_blank" rel="noopener">FORTUNA 812 <b>↗</b></a>
+      <a href="https://www.youtube.com/results?search_query=Щенки" target="_blank" rel="noopener">Щенки <b>↗</b></a>
+    </div>
+  </section>
+
+  <section class="content-section" id="wishlist-preview">
+    <div class="section-head">
+      <h2>little wishlist</h2>
+      <small>things to dream about</small>
+    </div>
+    <div class="note-box wishlist-preview">
+      <p>Маленькие желания, красивые вещи и планы, которые хочется однажды исполнить.</p>
+      <a class="text-link" href="wishlist.html">open wishlist ↗</a>
+    </div>
+  </section>
+
+  <section class="content-section" id="archive">
+    <div class="section-head">
+      <h2>the archive</h2>
+      <small>collected moments</small>
+    </div>
+    <div class="note-box">
+      <p>Здесь будут сохранённые фотографии, любимые цитаты, подборки и маленькие интернет-находки.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>ÆEP HANAKAI © 2026</span>
+    <span><a href="https://t.me/aepxxx">@aepxxx</a> · made slowly, with care ♡</span>
+  </footer>
+</main>
+
+<aside class="right">
+  <div class="profile">
+    <div class="avatar">Æ</div>
+    <div>
+      <strong>ÆEP HANAKAI</strong>
+      <small>personal archive · online</small>
+    </div>
+  </div>
+
+  <div class="widget">
+    <h3>now playing ♡</h3>
+    <div class="track">
+      <img src="star-detail.jpg" alt="Звёздная деталь">
+      <div>
+        <small>music corner</small>
+        <strong>Lana Del Rey</strong>
+        <em>Young and Beautiful</em>
+      </div>
+      <div class="track-controls">‹　Ⅱ　›　♡</div>
+    </div>
+    <p class="tiny">a little soundtrack for the day</p>
+  </div>
+
+  <div class="widget quick">
+    <h3>quick links ♡</h3>
+    <a href="https://t.me/aepxxx">✧ my telegram</a>
+    <a href="wishlist.html">✧ wishlist</a>
+    <a href="#gallery">✧ visual archive</a>
+  </div>
+
+  <div class="widget">
+    <h3>little reminder</h3>
+    <p class="tiny">take your time. make your own universe.</p>
+    <img class="butterfly" src="butterfly.jpg" alt="Бабочка">
+  </div>
+</aside>
+
+</div>
+</body>
+</html>
